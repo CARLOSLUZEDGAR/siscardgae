@@ -16368,6 +16368,47 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -16378,6 +16419,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
     return {
       // INICIO VARIABLES DGAE
       loading: false,
+      activar_licencia_digital: null,
       currentStep: 1,
       per_foto: null,
       preview_foto: null,
@@ -144133,7 +144175,7 @@ var render = function() {
                         },
                         [
                           _c("i", { staticClass: "fas fa-arrow-left" }),
-                          _vm._v("  VOLVER\n                  ")
+                          _vm._v("  VOLVER\n                      ")
                         ]
                       )
                     ])
@@ -145836,6 +145878,138 @@ var render = function() {
                             ]
                           ),
                           _vm._v(" "),
+                          _c("div", { staticClass: "form-group row" }, [
+                            _c(
+                              "div",
+                              {
+                                staticClass: "col-md-12",
+                                staticStyle: {
+                                  "background-color": "gold",
+                                  padding: "12px"
+                                }
+                              },
+                              [
+                                _vm._m(22),
+                                _vm._v(" "),
+                                _c("div", { staticClass: "mt-2" }, [
+                                  _c(
+                                    "div",
+                                    {
+                                      staticClass:
+                                        "form-check form-check-inline"
+                                    },
+                                    [
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.activar_licencia_digital,
+                                            expression:
+                                              "activar_licencia_digital"
+                                          }
+                                        ],
+                                        staticClass: "form-check-input",
+                                        attrs: {
+                                          type: "radio",
+                                          id: "activar_si"
+                                        },
+                                        domProps: {
+                                          value: true,
+                                          checked: _vm._q(
+                                            _vm.activar_licencia_digital,
+                                            true
+                                          )
+                                        },
+                                        on: {
+                                          change: function($event) {
+                                            _vm.activar_licencia_digital = true
+                                          }
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c(
+                                        "label",
+                                        {
+                                          staticClass: "form-check-label",
+                                          attrs: { for: "activar_si" }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "\n                    SÍ\n                "
+                                          )
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "div",
+                                    {
+                                      staticClass:
+                                        "form-check form-check-inline"
+                                    },
+                                    [
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.activar_licencia_digital,
+                                            expression:
+                                              "activar_licencia_digital"
+                                          }
+                                        ],
+                                        staticClass: "form-check-input",
+                                        attrs: {
+                                          type: "radio",
+                                          id: "activar_no"
+                                        },
+                                        domProps: {
+                                          value: false,
+                                          checked: _vm._q(
+                                            _vm.activar_licencia_digital,
+                                            false
+                                          )
+                                        },
+                                        on: {
+                                          change: function($event) {
+                                            _vm.activar_licencia_digital = false
+                                          }
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c(
+                                        "label",
+                                        {
+                                          staticClass: "form-check-label",
+                                          attrs: { for: "activar_no" }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "\n                    NO\n                "
+                                          )
+                                        ]
+                                      )
+                                    ]
+                                  )
+                                ]),
+                                _vm._v(" "),
+                                _vm.activar_licencia_digital === null
+                                  ? _c(
+                                      "small",
+                                      { staticClass: "text-danger" },
+                                      [
+                                        _vm._v(
+                                          "\n            Por favor, seleccione una opción para continuar.\n        "
+                                        )
+                                      ]
+                                    )
+                                  : _vm._e()
+                              ]
+                            )
+                          ]),
+                          _vm._v(" "),
                           _c(
                             "div",
                             {
@@ -145858,7 +146032,7 @@ var render = function() {
                                 ]
                               ),
                               _vm._v(
-                                "\n                             \n                            "
+                                "\n                                 \n                                "
                               ),
                               _vm._v(" "),
                               _c(
@@ -145867,7 +146041,9 @@ var render = function() {
                                   staticClass: "btn btn-danger",
                                   attrs: {
                                     type: "button",
-                                    disabled: _vm.loading
+                                    disabled:
+                                      _vm.loading ||
+                                      _vm.activar_licencia_digital === null
                                   },
                                   on: {
                                     click: function($event) {
@@ -146382,7 +146558,7 @@ var staticRenderFns = [
           _c("div", { staticClass: "col-sm-6" }, [
             _c("h1", [
               _c("i", { staticClass: "far fa-registered" }),
-              _vm._v(" \n            REGISTRAR PERSONAL\n            ")
+              _vm._v(" \n                REGISTRAR PERSONAL\n                ")
             ])
           ]),
           _vm._v(" "),
@@ -146648,6 +146824,17 @@ var staticRenderFns = [
         { staticClass: "form-control-label", attrs: { for: "text-input" } },
         [_vm._v("CERTIFICADO DE APROBACIÓN DE EXAMEN")]
       )
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", { staticClass: "form-control-label font-weight-bold" }, [
+      _vm._v(
+        "\n            ¿Desea activar su usuario para disponer de su licencia digital?\n            "
+      ),
+      _c("i", { staticClass: "fa fa-file-pdf" })
     ])
   }
 ]
