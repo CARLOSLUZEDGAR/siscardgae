@@ -23,374 +23,386 @@ class PersonalController extends Controller
     }
 
     public function CrearPersonal(Request $request)
-{
-    DB::beginTransaction();
+    {
+        DB::beginTransaction();
 
-    // Archivos subidos durante esta operación
-    $uploadedFiles = [];
+        // Archivos subidos durante esta operación
+        $uploadedFiles = [];
 
-    try {
+        try {
 
-        // =====================================================
-        // VALIDACIÓN DE ARCHIVOS
-        // =====================================================
+            // =====================================================
+            // VALIDACIÓN DE ARCHIVOS
+            // =====================================================
 
-        $request->validate([
+            $request->validate([
 
-            // Fotografía
-            'foto' => 'nullable|image|mimes:jpeg,jpg,png|max:2048',
+                // Fotografía
+                'foto' => 'nullable|image|mimes:jpeg,jpg,png|max:2048',
 
-            // Documentos PDF
-            'doc_carnet_identidad' => 'nullable|file|mimes:pdf|max:5120',
-            'doc_cert_nacimineto' => 'nullable|file|mimes:pdf|max:5120',
-            'doc_cert_egreso' => 'nullable|file|mimes:pdf|max:5120',
-            'doc_cert_espe' => 'nullable|file|mimes:pdf|max:5120',
-            'doc_cert_medico' => 'nullable|file|mimes:pdf|max:5120',
-            'doc_dip_titulo' => 'nullable|file|mimes:pdf|max:5120',
-            'doc_lib_mil' => 'nullable|file|mimes:pdf|max:5120',
-            'doc_exa_aprobacion' => 'nullable|file|mimes:pdf|max:5120',
-        ]);
+                // Documentos PDF
+                'doc_carnet_identidad' => 'nullable|file|mimes:pdf|max:5120',
+                'doc_cert_nacimineto' => 'nullable|file|mimes:pdf|max:5120',
+                'doc_cert_egreso' => 'nullable|file|mimes:pdf|max:5120',
+                'doc_cert_espe' => 'nullable|file|mimes:pdf|max:5120',
+                'doc_cert_medico' => 'nullable|file|mimes:pdf|max:5120',
+                'doc_dip_titulo' => 'nullable|file|mimes:pdf|max:5120',
+                'doc_lib_mil' => 'nullable|file|mimes:pdf|max:5120',
+                'doc_exa_aprobacion' => 'nullable|file|mimes:pdf|max:5120',
+            ]);
 
-        // =====================================================
-        // VERIFICAR SI EL CORREO YA EXISTE
-        // =====================================================
+            // =====================================================
+            // VERIFICAR SI EL CORREO YA EXISTE
+            // =====================================================
 
-        $existeCorreo = DB::table('personals')
-            ->where('per_mail', $request->email)
-            ->exists();
+            $existeCorreo = DB::table('personals')
+                ->where('per_mail', $request->email)
+                ->exists();
 
-        if ($existeCorreo) {
-            return response()->json([
-                'success' => false,
-                'detalle' => 'El email del usuario ya se encuentra registrado.'
-            ], 422);
-        }
-
-        // =====================================================
-        // VERIFICAR SI EL CI YA EXISTE
-        // =====================================================
-
-        $existeCi = DB::table('personals')
-            ->where('per_ci', $request->ci)
-            ->exists();
-
-        if ($existeCi) {
-            return response()->json([
-                'success' => false,
-                'detalle' => 'El nro. de documento del usuario ya se encuentra registrado.'
-            ], 422);
-        }
-
-        // =====================================================
-        // SERVICIO SUPABASE
-        // =====================================================
-
-        $storage = new \App\Services\SupabaseStorageService();
-
-        // =====================================================
-        // FOTO
-        // =====================================================
-
-        $urlFoto = null;
-
-        if ($request->hasFile('foto')) {
-
-            try {
-
-                $file = $request->file('foto');
-
-                // Validar archivo
-                if (!$file->isValid()) {
-                    throw new \Exception(
-                        'La fotografía no es válida.'
-                    );
-                }
-
-                // Validar tipo MIME
-                $mimesPermitidos = [
-                    'image/jpeg',
-                    'image/jpg',
-                    'image/png'
-                ];
-
-                if (!in_array($file->getMimeType(), $mimesPermitidos)) {
-                    throw new \Exception(
-                        'La fotografía debe estar en formato JPG, JPEG o PNG.'
-                    );
-                }
-
-                // Validar tamaño máximo 2 MB
-                if ($file->getSize() > 2 * 1024 * 1024) {
-                    throw new \Exception(
-                        'La fotografía no debe superar los 2 MB.'
-                    );
-                }
-
-                // =================================================
-                // NOMBRE DE LA FOTO
-                // =================================================
-
-                $ci = preg_replace(
-                    '/[^A-Za-z0-9]/',
-                    '',
-                    $request->ci
-                );
-
-                $customName =
-                    $ci . '_' .
-                    \Illuminate\Support\Str::uuid();
-
-                // =================================================
-                // SUBIR A SUPABASE
-                // =================================================
-
-                $urlFoto = $storage->upload(
-                    $file,
-                    'img/personas',
-                    $customName
-                );
-
-                // Registrar archivo para posible eliminación
-                $uploadedFiles[] = $urlFoto;
-
-            } catch (\Exception $e) {
-
-                logger()->error('ERROR FOTO', [
-                    'mensaje' => $e->getMessage()
-                ]);
-
-                throw new \Exception(
-                    'Error al subir la fotografía: ' .
-                    $e->getMessage()
-                );
+            if ($existeCorreo) {
+                return response()->json([
+                    'success' => false,
+                    'detalle' => 'El email del usuario ya se encuentra registrado.'
+                ], 422);
             }
-        }
 
-        // =====================================================
-        // REGISTRO PERSONAL
-        // =====================================================
+            // =====================================================
+            // VERIFICAR SI EL CI YA EXISTE
+            // =====================================================
 
-        $personal = Personal::create([
+            $existeCi = DB::table('personals')
+                ->where('per_ci', $request->ci)
+                ->exists();
 
-            'per_foto' => $urlFoto,
-            'id_nacionalidad' => $request->nacionalidad,
-            'per_ci' => $request->ci,
-            'per_cm' => $request->cm,
-            'per_nombre' => mb_strtoupper($request->nombre),
-            'per_paterno' => mb_strtoupper($request->ap_paterno),
-            'per_materno' => mb_strtoupper($request->ap_materno),
-            'per_sexo' => $request->sexo,
-            'per_celular' => $request->celular,
-            'per_mail' => $request->email,
-            'per_fecha_nacimiento' => $request->fech_nac,
-            'per_direccion' => mb_strtoupper($request->direccion),
-            'estado' => '1',
-            'sysuser' => auth()->id()
-        ]);
+            if ($existeCi) {
+                return response()->json([
+                    'success' => false,
+                    'detalle' => 'El nro. de documento del usuario ya se encuentra registrado.'
+                ], 422);
+            }
 
-        // =====================================================
-        // LICENCIA
-        // =====================================================
+            // =====================================================
+            // SERVICIO SUPABASE
+            // =====================================================
 
-        $habilitacion = $request->habilitacion;
+            $storage = new \App\Services\SupabaseStorageService();
 
-        if (is_string($habilitacion)) {
-            $habilitacion = json_decode($habilitacion, true);
-        }
+            // =====================================================
+            // FOTO
+            // =====================================================
 
-        $personal_licencia = PersonalLicencia::create([
+            $urlFoto = null;
 
-            'token_id' => Str::random(64),
-            'id_personal' => $personal->id,
-            'id_categoria' => $request->categoria,
-            'id_entidad' => $request->entidad,
-            'id_grado' => $request->grado,
-            'id_licencia' => $request->tit_licencia,
-            'id_habilitacion' => $habilitacion,
-            'id_comp_linguistica' => $request->linguistica,
-            'observacion' => mb_strtoupper($request->observacion),
-            'fecha_emision' => now(),
-            'fecha_expiracion' => $request->fech_expiracion,
-            'estado' => '1',
-            'sysuser' => auth()->id()
-        ]);
-
-        // =====================================================
-        // DOCUMENTOS
-        // =====================================================
-
-        $documentos = [
-
-            'doc_carnet_identidad' => $request->file('doc_carnet_identidad'),
-            'doc_cert_nacimineto' => $request->file('doc_cert_nacimineto'),
-            'doc_cert_egreso' => $request->file('doc_cert_egreso'),
-            'doc_cert_espe' => $request->file('doc_cert_espe'),
-            'doc_cert_medico' => $request->file('doc_cert_medico'),
-            'doc_dip_titulo' => $request->file('doc_dip_titulo'),
-            'doc_lib_mil' => $request->file('doc_lib_mil'),
-            'doc_exa_aprobacion' => $request->file('doc_exa_aprobacion')
-        ];
-
-        $x = 1;
-
-        foreach ($documentos as $nombreCampo => $file) {
-
-            if ($file) {
+            if ($request->hasFile('foto')) {
 
                 try {
+
+                    $file = $request->file('foto');
 
                     // Validar archivo
                     if (!$file->isValid()) {
                         throw new \Exception(
-                            "El documento {$x} no es válido."
+                            'La fotografía no es válida.'
                         );
                     }
 
-                    // Validar PDF
-                    if ($file->getMimeType() !== 'application/pdf') {
+                    // Validar tipo MIME
+                    $mimesPermitidos = [
+                        'image/jpeg',
+                        'image/jpg',
+                        'image/png'
+                    ];
+
+                    if (!in_array($file->getMimeType(), $mimesPermitidos)) {
                         throw new \Exception(
-                            "El documento {$x} debe estar en formato PDF."
+                            'La fotografía debe estar en formato JPG, JPEG o PNG.'
                         );
                     }
 
-                    // Validar tamaño
-                    if ($file->getSize() > 5 * 1024 * 1024) {
+                    // Validar tamaño máximo 2 MB
+                    if ($file->getSize() > 2 * 1024 * 1024) {
                         throw new \Exception(
-                            "El documento {$x} supera los 5 MB."
+                            'La fotografía no debe superar los 2 MB.'
                         );
                     }
 
-                    // Obtener CI
+                    // =================================================
+                    // NOMBRE DE LA FOTO
+                    // =================================================
+
                     $ci = preg_replace(
                         '/[^A-Za-z0-9]/',
                         '',
                         $request->ci
                     );
 
-                    // Generar nombre
                     $customName =
-                        $x . '_' .
                         $ci . '_' .
                         \Illuminate\Support\Str::uuid();
 
-                    // Subir a Supabase
-                    $url = $storage->upload(
+                    // =================================================
+                    // SUBIR A SUPABASE
+                    // =================================================
+
+                    $urlFoto = $storage->upload(
                         $file,
-                        'files/personas',
+                        'img/personas',
                         $customName
                     );
 
                     // Registrar archivo para posible eliminación
-                    $uploadedFiles[] = $url;
+                    $uploadedFiles[] = $urlFoto;
 
                 } catch (\Exception $e) {
 
-                    logger()->error(
-                        "Error subiendo documento {$x}",
-                        [
-                            'campo' => $nombreCampo,
-                            'error' => $e->getMessage()
-                        ]
-                    );
+                    logger()->error('ERROR FOTO', [
+                        'mensaje' => $e->getMessage()
+                    ]);
 
                     throw new \Exception(
-                        "Error en documento {$x}: " .
+                        'Error al subir la fotografía: ' .
                         $e->getMessage()
                     );
                 }
-
-                // Guardar URL en BD
-                PersonalDocumento::create([
-
-                    'id_personal' => $personal->id,
-                    'id_licencia' => $personal_licencia->id,
-                    'documento' => $url,
-                    'estado' => '1',
-                    'sysuser' => auth()->id()
-                ]);
             }
 
-            $x++;
-        }
+            // =====================================================
+            // REGISTRO PERSONAL
+            // =====================================================
 
-        // =====================================================
-        // CONFIRMAR TRANSACCIÓN
-        // =====================================================
+            $personal = Personal::create([
 
-        DB::commit();
+                'per_foto' => $urlFoto,
+                'id_nacionalidad' => $request->nacionalidad,
+                'per_ci' => $request->ci,
+                'per_cm' => $request->cm,
+                'per_nombre' => mb_strtoupper($request->nombre),
+                'per_paterno' => mb_strtoupper($request->ap_paterno),
+                'per_materno' => mb_strtoupper($request->ap_materno),
+                'per_sexo' => $request->sexo,
+                'per_celular' => $request->celular,
+                'per_mail' => $request->email,
+                'per_fecha_nacimiento' => $request->fech_nac,
+                'per_direccion' => mb_strtoupper($request->direccion),
+                'estado' => '1',
+                'sysuser' => auth()->id()
+            ]);
 
-        return response()->json([
-            'success' => true,
-            'personal' => $personal_licencia
-        ]);
+            // =====================================================
+            // LICENCIA
+            // =====================================================
 
-    } catch (\Illuminate\Validation\ValidationException $e) {
+            $habilitacion = $request->habilitacion;
 
-        DB::rollBack();
-
-        // En este punto normalmente todavía no hay archivos,
-        // porque la validación ocurre al principio.
-
-        foreach ($uploadedFiles as $file) {
-            try {
-                $storage->delete($file);
-            } catch (\Throwable $deleteError) {
-                logger()->error(
-                    'No se pudo eliminar archivo de Supabase',
-                    [
-                        'archivo' => $file,
-                        'error' => $deleteError->getMessage()
-                    ]
-                );
+            if (is_string($habilitacion)) {
+                $habilitacion = json_decode($habilitacion, true);
             }
-        }
 
-        return response()->json([
-            'error' => 'Error de validación',
-            'detalle' => $e->errors()
-        ], 422);
-
-    } catch (\Throwable $e) {
-
-        DB::rollBack();
-
-        // =====================================================
-        // ELIMINAR ARCHIVOS SUBIDOS SI ALGO FALLÓ
-        // =====================================================
-
-        foreach ($uploadedFiles as $file) {
-
-            try {
-
-                $storage->delete($file);
-
-            } catch (\Throwable $deleteError) {
-
-                logger()->error(
-                    'No se pudo eliminar archivo de Supabase',
-                    [
-                        'archivo' => $file,
-                        'error' => $deleteError->getMessage()
-                    ]
-                );
+            if ($request->boolean('activar_licencia')) {
+                $fechaActual = Carbon::now();
+                $fecha_online = $fechaActual;
+                $fecha_offline = $fechaActual->copy()->addYear();
+            } else {
+                $fecha_online = null;
+                $fecha_offline = null;
             }
+
+            $personal_licencia = PersonalLicencia::create([
+
+                'token_id' => Str::random(64),
+                'id_personal' => $personal->id,
+                'id_categoria' => $request->categoria,
+                'id_entidad' => $request->entidad,
+                'id_grado' => $request->grado,
+                'id_licencia' => $request->tit_licencia,
+                'id_habilitacion' => $habilitacion,
+                'id_comp_linguistica' => $request->linguistica,
+                'observacion' => mb_strtoupper($request->observacion),
+                'fecha_emision' => now(),
+                'fecha_expiracion' => $request->fech_expiracion,
+                'lic_digital' => $request->activar_licencia,
+                'fecha_online' => $fecha_online,
+                'fecha_offline' => $fecha_offline,
+                'estado' => '1',
+                'sysuser' => auth()->id()
+            ]);
+
+            // =====================================================
+            // DOCUMENTOS
+            // =====================================================
+
+            $documentos = [
+
+                'doc_carnet_identidad' => $request->file('doc_carnet_identidad'),
+                'doc_cert_nacimineto' => $request->file('doc_cert_nacimineto'),
+                'doc_cert_egreso' => $request->file('doc_cert_egreso'),
+                'doc_cert_espe' => $request->file('doc_cert_espe'),
+                'doc_cert_medico' => $request->file('doc_cert_medico'),
+                'doc_dip_titulo' => $request->file('doc_dip_titulo'),
+                'doc_lib_mil' => $request->file('doc_lib_mil'),
+                'doc_exa_aprobacion' => $request->file('doc_exa_aprobacion')
+            ];
+
+            $x = 1;
+
+            foreach ($documentos as $nombreCampo => $file) {
+
+                if ($file) {
+
+                    try {
+
+                        // Validar archivo
+                        if (!$file->isValid()) {
+                            throw new \Exception(
+                                "El documento {$x} no es válido."
+                            );
+                        }
+
+                        // Validar PDF
+                        if ($file->getMimeType() !== 'application/pdf') {
+                            throw new \Exception(
+                                "El documento {$x} debe estar en formato PDF."
+                            );
+                        }
+
+                        // Validar tamaño
+                        if ($file->getSize() > 5 * 1024 * 1024) {
+                            throw new \Exception(
+                                "El documento {$x} supera los 5 MB."
+                            );
+                        }
+
+                        // Obtener CI
+                        $ci = preg_replace(
+                            '/[^A-Za-z0-9]/',
+                            '',
+                            $request->ci
+                        );
+
+                        // Generar nombre
+                        $customName =
+                            $x . '_' .
+                            $ci . '_' .
+                            \Illuminate\Support\Str::uuid();
+
+                        // Subir a Supabase
+                        $url = $storage->upload(
+                            $file,
+                            'files/personas',
+                            $customName
+                        );
+
+                        // Registrar archivo para posible eliminación
+                        $uploadedFiles[] = $url;
+
+                    } catch (\Exception $e) {
+
+                        logger()->error(
+                            "Error subiendo documento {$x}",
+                            [
+                                'campo' => $nombreCampo,
+                                'error' => $e->getMessage()
+                            ]
+                        );
+
+                        throw new \Exception(
+                            "Error en documento {$x}: " .
+                            $e->getMessage()
+                        );
+                    }
+
+                    // Guardar URL en BD
+                    PersonalDocumento::create([
+
+                        'id_personal' => $personal->id,
+                        'id_licencia' => $personal_licencia->id,
+                        'documento' => $url,
+                        'estado' => '1',
+                        'sysuser' => auth()->id()
+                    ]);
+                }
+
+                $x++;
+            }
+
+            // =====================================================
+            // CONFIRMAR TRANSACCIÓN
+            // =====================================================
+
+            DB::commit();
+
+            return response()->json([
+                'success' => true,
+                'personal' => $personal_licencia
+            ]);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+
+            DB::rollBack();
+
+            // En este punto normalmente todavía no hay archivos,
+            // porque la validación ocurre al principio.
+
+            foreach ($uploadedFiles as $file) {
+                try {
+                    $storage->delete($file);
+                } catch (\Throwable $deleteError) {
+                    logger()->error(
+                        'No se pudo eliminar archivo de Supabase',
+                        [
+                            'archivo' => $file,
+                            'error' => $deleteError->getMessage()
+                        ]
+                    );
+                }
+            }
+
+            return response()->json([
+                'error' => 'Error de validación',
+                'detalle' => $e->errors()
+            ], 422);
+
+        } catch (\Throwable $e) {
+
+            DB::rollBack();
+
+            // =====================================================
+            // ELIMINAR ARCHIVOS SUBIDOS SI ALGO FALLÓ
+            // =====================================================
+
+            foreach ($uploadedFiles as $file) {
+
+                try {
+
+                    $storage->delete($file);
+
+                } catch (\Throwable $deleteError) {
+
+                    logger()->error(
+                        'No se pudo eliminar archivo de Supabase',
+                        [
+                            'archivo' => $file,
+                            'error' => $deleteError->getMessage()
+                        ]
+                    );
+                }
+            }
+
+            logger()->error(
+                'Error en CrearPersonal',
+                [
+                    'error' => $e->getMessage(),
+                    'linea' => $e->getLine(),
+                    'archivo' => $e->getFile()
+                ]
+            );
+
+            return response()->json([
+                'error' => 'Error al registrar personal',
+                'detalle' => $e->getMessage()
+            ], 500);
         }
-
-        logger()->error(
-            'Error en CrearPersonal',
-            [
-                'error' => $e->getMessage(),
-                'linea' => $e->getLine(),
-                'archivo' => $e->getFile()
-            ]
-        );
-
-        return response()->json([
-            'error' => 'Error al registrar personal',
-            'detalle' => $e->getMessage()
-        ], 500);
     }
-}
     /**
      * FUNCION PARA EL LISTADOR DE PERSONAL EN TIEMPO REALs
      */
@@ -431,7 +443,9 @@ class PersonalController extends Controller
                             'p.per_direccion',
                             'l.id as id_licencia',
                             'l.licencia',
+                            'pl.id as id_persona_licencia',
                             'pl.id_habilitacion',
+                            'pl.lic_digital',
                             // 'h.id as id_habilitacion',
                             // 'h.habilitacion',
                             'cl.id as id_complinguistica',
@@ -473,7 +487,9 @@ class PersonalController extends Controller
                             'p.per_direccion',
                             'l.id as id_licencia',
                             'l.licencia',
+                            'pl.id as id_persona_licencia',
                             'pl.id_habilitacion',
+                            'pl.lic_digital',
                             // 'h.id as id_habilitacion',
                             // 'h.habilitacion',
                             'cl.id as id_complinguistica',
@@ -739,6 +755,15 @@ class PersonalController extends Controller
                 json_decode($habilitacion, true);
         }
 
+        if ($request->boolean('activar_licencia')) {
+            $fechaActual = Carbon::now();
+            $fecha_online = $fechaActual;
+            $fecha_offline = $fechaActual->copy()->addYear();
+        } else {
+            $fecha_online = null;
+            $fecha_offline = null;
+        }
+
         $personal_licencia = PersonalLicencia::create([
             
             'token_id' => Str::random(64),
@@ -752,6 +777,9 @@ class PersonalController extends Controller
             'observacion' => mb_strtoupper($request->observacion),
             'fecha_emision' => now(),
             'fecha_expiracion' => $request->fech_expiracion,
+            'lic_digital' => $request->activar_licencia,
+            'fecha_online' => $fecha_online,
+            'fecha_offline' => $fecha_offline,
             'estado' => '1',
             'sysuser' => auth()->id()
         ]);

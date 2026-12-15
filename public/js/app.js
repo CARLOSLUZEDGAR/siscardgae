@@ -5459,6 +5459,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -6255,6 +6265,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this7.ListarPersonal(1);
       }, 360);
     },
+    Activar_digital: function Activar_digital(id_personal_licencia) {},
+    Desactivar_digital: function Desactivar_digital(id_personal_licencia) {},
     GenerarCarnet: function GenerarCarnet(id_personal) {
       //DGAE
       // this.$v.$reset();
@@ -16385,30 +16397,6 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
 //
 //
 //
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -16989,7 +16977,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
     },
     NuevoPersonal: function NuevoPersonal() {
       //DGAE
-      this.$v.validationGroupReg.$reset(), this.per_foto = null, this.preview_foto = null, this.per_categoria = '', this.per_nacionalidad = '', this.per_entidad = '', this.per_grado = '', this.per_ci = '', this.per_cm = '', this.per_nombre = '', this.per_appaterno = '', this.per_apmaterno = '', this.per_sexo = '', this.per_celular = '', this.per_email = '', this.per_fechnac = '', this.per_titlic = '', this.per_direccion = '', this.per_habilitacion = [], this.per_comlinguistica = '', this.per_observaciones = '', this.per_fechaexpiracion = '', this.doc_ci = null, this.doc_nacimiento = null, this.doc_titulo = null, this.doc_aprobacion = null, this.doc_egreso = null, this.doc_especializacion = null, this.doc_libreta = null, this.doc_medico = null, this.v = 0, this.listarCategoria();
+      this.$v.validationGroupReg.$reset(), this.per_foto = null, this.preview_foto = null, this.per_categoria = '', this.per_nacionalidad = '', this.per_entidad = '', this.per_grado = '', this.per_ci = '', this.per_cm = '', this.per_nombre = '', this.per_appaterno = '', this.per_apmaterno = '', this.per_sexo = '', this.per_celular = '', this.per_email = '', this.per_fechnac = '', this.per_titlic = '', this.per_direccion = '', this.per_habilitacion = [], this.per_comlinguistica = '', this.per_observaciones = '', this.per_fechaexpiracion = '', this.doc_ci = null, this.doc_nacimiento = null, this.doc_titulo = null, this.doc_aprobacion = null, this.doc_egreso = null, this.doc_especializacion = null, this.doc_libreta = null, this.doc_medico = null, this.activar_licencia_digital = null, this.v = 0, this.listarCategoria();
       this.listarNacionalidad();
       this.listarEntidad(this.per_nacionalidad);
       this.listarGrado(this.per_entidad);
@@ -17097,7 +17085,8 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
             formData.append('habilitacion', JSON.stringify(me.per_habilitacion));
             formData.append('linguistica', me.per_comlinguistica);
             formData.append('observacion', me.per_observaciones);
-            formData.append('fech_expiracion', me.per_fechaexpiracion); // =====================================================
+            formData.append('fech_expiracion', me.per_fechaexpiracion);
+            formData.append('activar_licencia', me.activar_licencia_digital); // =====================================================
             // 📂 DOCUMENTOS
             // =====================================================
 
@@ -17490,18 +17479,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
     },
     GenerarCarnet: function GenerarCarnet(id_personal) {
       //DGAE
-      // this.$v.$reset();
-      // if(!this.$v.$invalid){
-      window.open('/carnet?id_p=' + id_personal); // window.open('http://127.0.0.1:8000/carnet?id_p='+id_personal);
-      // }else{
-      //     this.$v.$touch();
-      //     Swal.fire({
-      //         icon: 'warning',
-      //         title: 'Ingrese todos los datos requeridos',
-      //         showConfirmButton: false,
-      //         timer: 2000
-      //     })
-      // }
+      window.open('/carnet?id_p=' + id_personal);
     }
   }
 });
@@ -18798,6 +18776,25 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -18809,6 +18806,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
       // INICIO VARIABLES DGAE
       personal_id: this.$route.params.personalid,
       loading: false,
+      activar_licencia_digital: null,
       currentStep: 1,
       per_foto: null,
       preview_foto: null,
@@ -19383,7 +19381,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
     },
     EditarPersonal: function EditarPersonal(personal) {
       //DGAE
-      this.$v.validationGroupReg.$reset(), this.per_foto = null, this.preview_foto = null, this.per_categoria = personal.id_categoria, this.per_nacionalidad = personal.idnacionalidad, this.per_entidad = personal.id_entidad, this.per_grado = personal.id_grado, this.per_grado_abreviatura = personal.abreviatura, this.per_ci = personal.per_ci, this.per_cm = personal.per_cm, this.per_nombre = personal.per_nombre, this.per_appaterno = personal.per_paterno, this.per_apmaterno = personal.per_materno, this.per_sexo = personal.per_sexo, this.per_celular = personal.per_celular, this.per_email = personal.per_mail, this.per_fechnac = personal.per_fecha_nacimiento, this.per_titlic = personal.id_licencia, this.per_direccion = personal.per_direccion, this.per_habilitacion = personal.id_habilitacion, this.per_comlinguistica = personal.id_comp_linguistica, this.per_observaciones = '', this.per_fechaexpiracion = '', this.doc_ci = null, this.doc_nacimiento = null, this.doc_titulo = null, this.doc_aprobacion = null, this.doc_egreso = null, this.doc_especializacion = null, this.doc_libreta = null, this.doc_medico = null, this.v = 0, this.listarCategoria();
+      this.$v.validationGroupReg.$reset(), this.per_foto = null, this.preview_foto = null, this.per_categoria = personal.id_categoria, this.per_nacionalidad = personal.idnacionalidad, this.per_entidad = personal.id_entidad, this.per_grado = personal.id_grado, this.per_grado_abreviatura = personal.abreviatura, this.per_ci = personal.per_ci, this.per_cm = personal.per_cm, this.per_nombre = personal.per_nombre, this.per_appaterno = personal.per_paterno, this.per_apmaterno = personal.per_materno, this.per_sexo = personal.per_sexo, this.per_celular = personal.per_celular, this.per_email = personal.per_mail, this.per_fechnac = personal.per_fecha_nacimiento, this.per_titlic = personal.id_licencia, this.per_direccion = personal.per_direccion, this.per_habilitacion = personal.id_habilitacion, this.per_comlinguistica = personal.id_comp_linguistica, this.per_observaciones = '', this.per_fechaexpiracion = '', this.doc_ci = null, this.doc_nacimiento = null, this.doc_titulo = null, this.doc_aprobacion = null, this.doc_egreso = null, this.doc_especializacion = null, this.doc_libreta = null, this.doc_medico = null, this.activar_licencia_digital = null, this.v = 0, this.listarCategoria();
       this.listarNacionalidad();
       this.listarEntidad(this.per_nacionalidad, 1);
       this.listarGrado(this.per_entidad, 1);
@@ -19493,7 +19491,8 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
             formData.append('habilitacion', JSON.stringify(me.per_habilitacion));
             formData.append('linguistica', me.per_comlinguistica);
             formData.append('observacion', me.per_observaciones);
-            formData.append('fech_expiracion', me.per_fechaexpiracion); // =====================================================
+            formData.append('fech_expiracion', me.per_fechaexpiracion);
+            formData.append('activar_licencia', me.activar_licencia_digital); // =====================================================
             // 📂 DOCUMENTOS
             // =====================================================
 
@@ -128970,27 +128969,98 @@ var render = function() {
                                 },
                                 [
                                   _vm.$auth.can("view-renew-per")
-                                    ? _c("div", [
-                                        _c(
-                                          "button",
-                                          {
-                                            staticClass:
-                                              "btn btn-success btn-sm",
-                                            attrs: { type: "button" },
-                                            on: {
-                                              click: function($event) {
-                                                return _vm.Renovar(personal.id)
+                                    ? _c(
+                                        "div",
+                                        {
+                                          staticStyle: {
+                                            display: "flex",
+                                            "justify-content": "center",
+                                            gap: "5px"
+                                          }
+                                        },
+                                        [
+                                          _c(
+                                            "button",
+                                            {
+                                              staticClass:
+                                                "btn btn-success btn-sm",
+                                              attrs: { type: "button" },
+                                              on: {
+                                                click: function($event) {
+                                                  return _vm.Renovar(
+                                                    personal.id
+                                                  )
+                                                }
                                               }
-                                            }
-                                          },
-                                          [
-                                            _c("i", {
-                                              staticClass: "fa fa-retweet",
-                                              attrs: { "aria-hidden": "true" }
-                                            })
-                                          ]
-                                        )
-                                      ])
+                                            },
+                                            [
+                                              _c("i", {
+                                                staticClass: "fa fa-retweet",
+                                                attrs: { "aria-hidden": "true" }
+                                              })
+                                            ]
+                                          ),
+                                          _vm._v(" "),
+                                          personal.lic_digital == true
+                                            ? [
+                                                _c(
+                                                  "button",
+                                                  {
+                                                    staticClass:
+                                                      "btn btn-success btn-sm",
+                                                    attrs: { type: "button" },
+                                                    on: {
+                                                      click: function($event) {
+                                                        return _vm.Desactivar_digital(
+                                                          personal.id_persona_licencia
+                                                        )
+                                                      }
+                                                    }
+                                                  },
+                                                  [
+                                                    _c("i", {
+                                                      staticClass:
+                                                        "fa fa-check",
+                                                      attrs: {
+                                                        "aria-hidden": "true"
+                                                      }
+                                                    })
+                                                  ]
+                                                )
+                                              ]
+                                            : _vm._e(),
+                                          _vm._v(" "),
+                                          personal.lic_digital == false
+                                            ? [
+                                                _c(
+                                                  "button",
+                                                  {
+                                                    staticClass:
+                                                      "btn btn-danger btn-sm",
+                                                    attrs: { type: "button" },
+                                                    on: {
+                                                      click: function($event) {
+                                                        return _vm.Activar_digital(
+                                                          personal.id_persona_licencia
+                                                        )
+                                                      }
+                                                    }
+                                                  },
+                                                  [
+                                                    _c("i", {
+                                                      staticClass:
+                                                        "fas fa-times",
+                                                      attrs: {
+                                                        "aria-hidden": "true"
+                                                      }
+                                                    })
+                                                  ]
+                                                )
+                                              ]
+                                            : _vm._e()
+                                        ],
+                                        2
+                                      )
                                     : _vm._e()
                                 ]
                               )
@@ -144175,7 +144245,7 @@ var render = function() {
                         },
                         [
                           _c("i", { staticClass: "fas fa-arrow-left" }),
-                          _vm._v("  VOLVER\n                      ")
+                          _vm._v("  VOLVER\n                  ")
                         ]
                       )
                     ])
@@ -145936,7 +146006,7 @@ var render = function() {
                                         },
                                         [
                                           _vm._v(
-                                            "\n                    SÍ\n                "
+                                            "\n                                            SÍ\n                                        "
                                           )
                                         ]
                                       )
@@ -145987,7 +146057,7 @@ var render = function() {
                                         },
                                         [
                                           _vm._v(
-                                            "\n                    NO\n                "
+                                            "\n                                            NO\n                                        "
                                           )
                                         ]
                                       )
@@ -146001,7 +146071,7 @@ var render = function() {
                                       { staticClass: "text-danger" },
                                       [
                                         _vm._v(
-                                          "\n            Por favor, seleccione una opción para continuar.\n        "
+                                          "\n                                    Por favor, seleccione una opción para continuar.\n                                "
                                         )
                                       ]
                                     )
@@ -146032,7 +146102,7 @@ var render = function() {
                                 ]
                               ),
                               _vm._v(
-                                "\n                                 \n                                "
+                                "\n                             \n                            "
                               ),
                               _vm._v(" "),
                               _c(
@@ -146558,7 +146628,7 @@ var staticRenderFns = [
           _c("div", { staticClass: "col-sm-6" }, [
             _c("h1", [
               _c("i", { staticClass: "far fa-registered" }),
-              _vm._v(" \n                REGISTRAR PERSONAL\n                ")
+              _vm._v(" \n            REGISTRAR PERSONAL\n            ")
             ])
           ]),
           _vm._v(" "),
@@ -146832,7 +146902,7 @@ var staticRenderFns = [
     var _c = _vm._self._c || _h
     return _c("label", { staticClass: "form-control-label font-weight-bold" }, [
       _vm._v(
-        "\n            ¿Desea activar su usuario para disponer de su licencia digital?\n            "
+        "\n                                    ¿Desea activar su usuario para disponer de su licencia digital?\n                                    "
       ),
       _c("i", { staticClass: "fa fa-file-pdf" })
     ])
@@ -149484,6 +149554,138 @@ var render = function() {
                             ]
                           ),
                           _vm._v(" "),
+                          _c("div", { staticClass: "form-group row" }, [
+                            _c(
+                              "div",
+                              {
+                                staticClass: "col-md-12",
+                                staticStyle: {
+                                  "background-color": "gold",
+                                  padding: "12px"
+                                }
+                              },
+                              [
+                                _vm._m(22),
+                                _vm._v(" "),
+                                _c("div", { staticClass: "mt-2" }, [
+                                  _c(
+                                    "div",
+                                    {
+                                      staticClass:
+                                        "form-check form-check-inline"
+                                    },
+                                    [
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.activar_licencia_digital,
+                                            expression:
+                                              "activar_licencia_digital"
+                                          }
+                                        ],
+                                        staticClass: "form-check-input",
+                                        attrs: {
+                                          type: "radio",
+                                          id: "activar_si"
+                                        },
+                                        domProps: {
+                                          value: true,
+                                          checked: _vm._q(
+                                            _vm.activar_licencia_digital,
+                                            true
+                                          )
+                                        },
+                                        on: {
+                                          change: function($event) {
+                                            _vm.activar_licencia_digital = true
+                                          }
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c(
+                                        "label",
+                                        {
+                                          staticClass: "form-check-label",
+                                          attrs: { for: "activar_si" }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "\n                                            SÍ\n                                        "
+                                          )
+                                        ]
+                                      )
+                                    ]
+                                  ),
+                                  _vm._v(" "),
+                                  _c(
+                                    "div",
+                                    {
+                                      staticClass:
+                                        "form-check form-check-inline"
+                                    },
+                                    [
+                                      _c("input", {
+                                        directives: [
+                                          {
+                                            name: "model",
+                                            rawName: "v-model",
+                                            value: _vm.activar_licencia_digital,
+                                            expression:
+                                              "activar_licencia_digital"
+                                          }
+                                        ],
+                                        staticClass: "form-check-input",
+                                        attrs: {
+                                          type: "radio",
+                                          id: "activar_no"
+                                        },
+                                        domProps: {
+                                          value: false,
+                                          checked: _vm._q(
+                                            _vm.activar_licencia_digital,
+                                            false
+                                          )
+                                        },
+                                        on: {
+                                          change: function($event) {
+                                            _vm.activar_licencia_digital = false
+                                          }
+                                        }
+                                      }),
+                                      _vm._v(" "),
+                                      _c(
+                                        "label",
+                                        {
+                                          staticClass: "form-check-label",
+                                          attrs: { for: "activar_no" }
+                                        },
+                                        [
+                                          _vm._v(
+                                            "\n                                            NO\n                                        "
+                                          )
+                                        ]
+                                      )
+                                    ]
+                                  )
+                                ]),
+                                _vm._v(" "),
+                                _vm.activar_licencia_digital === null
+                                  ? _c(
+                                      "small",
+                                      { staticClass: "text-danger" },
+                                      [
+                                        _vm._v(
+                                          "\n                                    Por favor, seleccione una opción para continuar.\n                                "
+                                        )
+                                      ]
+                                    )
+                                  : _vm._e()
+                              ]
+                            )
+                          ]),
+                          _vm._v(" "),
                           _c(
                             "div",
                             {
@@ -149515,7 +149717,9 @@ var render = function() {
                                   staticClass: "btn btn-danger",
                                   attrs: {
                                     type: "button",
-                                    disabled: _vm.loading
+                                    disabled:
+                                      _vm.loading ||
+                                      _vm.activar_licencia_digital === null
                                   },
                                   on: {
                                     click: function($event) {
@@ -149539,43 +149743,6 @@ var render = function() {
                               )
                             ]
                           )
-                        ])
-                      : _vm._e(),
-                    _vm._v(" "),
-                    _vm.currentStep === 3
-                      ? _c("div", { staticClass: "step" }, [
-                          _c("h3", [_vm._v("Paso 3: Confirmación")]),
-                          _vm._v(" "),
-                          _c("p", [
-                            _vm._v("Por favor, confirma la información:")
-                          ]),
-                          _vm._v(" "),
-                          _c("p", [
-                            _vm._v("Nombre: " + _vm._s(_vm.per_nombre))
-                          ]),
-                          _vm._v(" "),
-                          _c("p", [_vm._v("Email: " + _vm._s(_vm.per_nombre))]),
-                          _vm._v(" "),
-                          _c("p", [
-                            _vm._v("Teléfono: " + _vm._s(_vm.per_nombre))
-                          ]),
-                          _vm._v(" "),
-                          _c("p", [
-                            _vm._v("Dirección: " + _vm._s(_vm.per_nombre))
-                          ]),
-                          _vm._v(" "),
-                          _c(
-                            "button",
-                            {
-                              attrs: { type: "button" },
-                              on: { click: _vm.previousStep }
-                            },
-                            [_vm._v("Anterior")]
-                          ),
-                          _vm._v(" "),
-                          _c("button", { attrs: { type: "submit" } }, [
-                            _vm._v("Enviar")
-                          ])
                         ])
                       : _vm._e()
                   ])
@@ -150333,6 +150500,17 @@ var staticRenderFns = [
         { staticClass: "form-control-label", attrs: { for: "text-input" } },
         [_vm._v("CERTIFICADO DE APROBACIÓN DE EXAMEN")]
       )
+    ])
+  },
+  function() {
+    var _vm = this
+    var _h = _vm.$createElement
+    var _c = _vm._self._c || _h
+    return _c("label", { staticClass: "form-control-label font-weight-bold" }, [
+      _vm._v(
+        "\n                                    ¿Desea activar su usuario para disponer de su licencia digital?\n                                    "
+      ),
+      _c("i", { staticClass: "fa fa-file-pdf" })
     ])
   }
 ]

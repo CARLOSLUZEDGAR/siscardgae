@@ -21,6 +21,9 @@ class PersonalLicencia extends Model
         'observacion', 
         'fecha_emision', 
         'fecha_expiracion', 
+        'lic_digital',
+        'fecha_online',
+        'fecha_offline',
         'estado', 
         'sysuser'
     ];

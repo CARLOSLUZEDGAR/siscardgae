@@ -419,25 +419,44 @@
                                     </tbody>
                                 </table>
                             </div>
+                            <div class="form-group row">
+                                <div class="col-md-12" style="background-color:gold; padding: 12px;">
+                                    <label class="form-control-label font-weight-bold">
+                                        ¿Desea activar su usuario para disponer de su licencia digital?
+                                        <i class="fa fa-file-pdf"></i>
+                                    </label>
+
+                                    <div class="mt-2">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" id="activar_si" v-model="activar_licencia_digital" :value="true">
+                                            <label class="form-check-label" for="activar_si">
+                                                SÍ
+                                            </label>
+                                        </div>
+
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" id="activar_no" v-model="activar_licencia_digital" :value="false">
+                                            <label class="form-check-label" for="activar_no">
+                                                NO
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <small class="text-danger" v-if="activar_licencia_digital === null">
+                                        Por favor, seleccione una opción para continuar.
+                                    </small>
+                                </div>
+                            </div>
                             <div class="form-group row justify-content-end">
                                 <button type="button" class="btn btn-primary" @click="previousStep" :disabled="loading"><i class="fas fa-backward"></i>&nbsp; ANTERIOR</button>
                                 &nbsp;
                                 <!-- <button type="button" class="btn btn-danger" @click="nextStep"><i class="fas fa-forward"></i>&nbsp; SIGUIENTE</button> -->
-                                <button type="button" class="btn btn-danger" @click="RenovarPersonal()" :disabled="loading"><i class="fas fa-address-card"></i>&nbsp; {{ loading ? 'PROCESANDO...' : 'GUARDAR/GENERAR' }}</button>
+                                <button type="button" class="btn btn-danger" @click="RenovarPersonal()" :disabled="loading || activar_licencia_digital === null""><i class="fas fa-address-card"></i>&nbsp; {{ loading ? 'PROCESANDO...' : 'GUARDAR/GENERAR' }}</button>
                             </div>
                         </div>
 
                     <!-- Paso 3 -->
-                    <div class="step" v-if="currentStep === 3">
-                        <h3>Paso 3: Confirmación</h3>
-                        <p>Por favor, confirma la información:</p>
-                        <p>Nombre: {{ per_nombre }}</p>
-                        <p>Email: {{ per_nombre }}</p>
-                        <p>Teléfono: {{ per_nombre }}</p>
-                        <p>Dirección: {{ per_nombre }}</p>
-                        <button type="button" @click="previousStep">Anterior</button>
-                        <button type="submit">Enviar</button>
-                    </div>
+                    
                     </form>
                 </div>
                 <!-- /.card -->
@@ -562,7 +581,7 @@
         // INICIO VARIABLES DGAE
         personal_id : this.$route.params.personalid,
         loading: false,
-
+        activar_licencia_digital: null,
         currentStep: 1,
         per_foto : null,
         preview_foto : null,
@@ -1207,6 +1226,7 @@
             this.doc_especializacion = null,
             this.doc_libreta = null,
             this.doc_medico = null,
+            this.activar_licencia_digital = null,
             this.v = 0,
             this.listarCategoria();
             this.listarNacionalidad();
@@ -1340,6 +1360,8 @@
                         formData.append('linguistica', me.per_comlinguistica);
                         formData.append('observacion', me.per_observaciones);
                         formData.append('fech_expiracion', me.per_fechaexpiracion);
+                        formData.append('activar_licencia', me.activar_licencia_digital);
+
 
                         // =====================================================
                         // 📂 DOCUMENTOS
