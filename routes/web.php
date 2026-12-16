@@ -123,6 +123,9 @@ Route::post('/datosPersonal','PersonalController@DatosPersonal');
 
 // });
 
+Route::post('/activarLicDigital','PersonalLicenciaController@ActivarLicenciaDigital');
+Route::post('/desactivarLicDigital','PersonalLicenciaController@DesactivarLicenciaDigital');
+
 
 
 

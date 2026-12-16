@@ -6183,20 +6183,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         console.log(error);
       });
     },
-    // selectNacionalidad(nacionalidad){ //DGAE
-    //     let me = this;
-    //     axios
-    //   .post("/selectNacionalidad", {
-    //     id_nacionalidadA : nacionalidad,
-    //   })
-    //   .then(function (response) {
-    //    me.arrayNacionalidadA = response.data.nacionalidades
-    //   })
-    //   .catch(function (error) {
-    //     // handle error
-    //     console.log(error);
-    //   })
-    // },
     listarEntidad: function listarEntidad(nacionalidad) {
       //DGAE
       var me = this;
@@ -6265,22 +6251,107 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         _this7.ListarPersonal(1);
       }, 360);
     },
-    Activar_digital: function Activar_digital(id_personal_licencia) {},
-    Desactivar_digital: function Desactivar_digital(id_personal_licencia) {},
+    Activar_digital: function Activar_digital(id_personal_licencia) {
+      var _this8 = this;
+
+      swal.fire({
+        title: '¿Desea activar la Licencia Digital?',
+        // TITULO 
+        icon: 'question',
+        //ICONO (success, warnning, error, info, question)
+        showCancelButton: true,
+        //HABILITACION DEL BOTON CANCELAR
+        confirmButtonColor: 'info',
+        // COLOR DEL BOTON PARA CONFIRMAR
+        cancelButtonColor: '#868077',
+        // COLOR DEL BOTON CANCELAR
+        confirmButtonText: 'Confirmar',
+        //TITULO DEL BOTON CONFIRMAR
+        cancelButtonText: 'Cancelar',
+        //TIUTLO DEL BOTON CANCELAR
+        buttonsStyling: true,
+        reverseButtons: true
+      }).then(function (result) {
+        if (result.value) {
+          var me = _this8;
+          axios.post("/activarLicDigital", {
+            idperlicencia: id_personal_licencia
+          }).then(function (response) {
+            console.log(response);
+            swal.fire({
+              title: 'Se realizo la activación correctamente',
+              //TITULO
+              icon: 'success' //ICONO (success, warnning, error, info, question)
+
+            });
+
+            if (!response.data.code) {
+              me.ListarPersonal(1);
+            }
+          })["catch"](function (error) {
+            // handle error
+            console.log(error);
+          });
+        } else {
+          swal.fire("Informacion", //TITULO
+          "Solicitud cancelada.", //TEXTO DE MENSAJE
+          "info" // TIPO DE MODAL (success, warnning, error, info)
+          );
+        }
+      });
+    },
+    Desactivar_digital: function Desactivar_digital(id_personal_licencia) {
+      var _this9 = this;
+
+      swal.fire({
+        title: '¿Desea desactivar la Licencia Digital?',
+        // TITULO 
+        icon: 'question',
+        //ICONO (success, warnning, error, info, question)
+        showCancelButton: true,
+        //HABILITACION DEL BOTON CANCELAR
+        confirmButtonColor: 'info',
+        // COLOR DEL BOTON PARA CONFIRMAR
+        cancelButtonColor: '#868077',
+        // COLOR DEL BOTON CANCELAR
+        confirmButtonText: 'Confirmar',
+        //TITULO DEL BOTON CONFIRMAR
+        cancelButtonText: 'Cancelar',
+        //TIUTLO DEL BOTON CANCELAR
+        buttonsStyling: true,
+        reverseButtons: true
+      }).then(function (result) {
+        if (result.value) {
+          var me = _this9;
+          axios.post("/desactivarLicDigital", {
+            idperlicencia: id_personal_licencia
+          }).then(function (response) {
+            console.log(response);
+            swal.fire({
+              title: 'Se realizo la desactivación correctamente',
+              //TITULO
+              icon: 'success' //ICONO (success, warnning, error, info, question)
+
+            });
+
+            if (!response.data.code) {
+              me.ListarPersonal(1);
+            }
+          })["catch"](function (error) {
+            // handle error
+            console.log(error);
+          });
+        } else {
+          swal.fire("Informacion", //TITULO
+          "Solicitud cancelada.", //TEXTO DE MENSAJE
+          "info" // TIPO DE MODAL (success, warnning, error, info)
+          );
+        }
+      });
+    },
     GenerarCarnet: function GenerarCarnet(id_personal) {
       //DGAE
-      // this.$v.$reset();
-      // if(!this.$v.$invalid){
-      // window.open('http://sipefab.fab.bo/certificadoDestAscenso?id_p='+id_personal);
-      window.open('/carnet?id_p=' + id_personal); // }else{
-      //     this.$v.$touch();
-      //     Swal.fire({
-      //         icon: 'warning',
-      //         title: 'Ingrese todos los datos requeridos',
-      //         showConfirmButton: false,
-      //         timer: 2000
-      //     })
-      // }
+      window.open('/carnet?id_p=' + id_personal);
     },
     EnvioDatos: function EnvioDatos(datos) {
       this.$router.push({
