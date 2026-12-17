@@ -80,20 +80,24 @@
                                     <td style="text-align:center" v-text="personal.per_ci"></td>
                                     <td style="text-align:center" v-text="personal.per_celular"></td>
                                     <td style="width:100px; text-align:center">
-                                      <div v-if="$auth.can('view-renew-per')" style="display: flex; justify-content: center; gap: 5px;">
-                                        <button type="button" @click="Renovar(personal.id)" class="btn btn-success btn-sm">
-                                            <i class="fa fa-retweet" aria-hidden="true"></i>
-                                        </button>
-                                        <template v-if="personal.lic_digital == true">
-                                          <button type="button" @click="Desactivar_digital(personal.id_persona_licencia)" class="btn btn-success btn-sm">
-                                              <i class="fa fa-check" aria-hidden="true"></i>
-                                          </button>
-                                        </template>
-                                        <template v-if="personal.lic_digital == false">
-                                          <button type="button" @click="Activar_digital(personal.id_persona_licencia)" class="btn btn-danger btn-sm">
-                                              <i class="fas fa-times" aria-hidden="true"></i>
-                                          </button>
-                                        </template>
+                                      <div style="display: flex; justify-content: center; gap: 5px;">
+                                          <template v-if="$auth.can('view-renew-per')">
+                                            <button type="button" @click="Renovar(personal.id)" class="btn btn-success btn-sm">
+                                              <i class="fa fa-retweet" aria-hidden="true"></i>
+                                            </button>
+                                          </template>
+                                          <template v-if="$auth.can('opc-lic-digital')">
+                                            <template v-if="personal.lic_digital == true">
+                                              <button type="button" @click="Desactivar_digital(personal.id_persona_licencia)" class="btn btn-success btn-sm">
+                                                  <i class="fa fa-check" aria-hidden="true"></i>
+                                              </button>
+                                            </template>
+                                            <template v-if="personal.lic_digital == false">
+                                              <button type="button" @click="Activar_digital(personal.id_persona_licencia)" class="btn btn-danger btn-sm">
+                                                  <i class="fas fa-times" aria-hidden="true"></i>
+                                              </button>
+                                            </template>
+                                          </template>
                                       </div>
                                     </td>
                                 </tr>

@@ -152,12 +152,9 @@
                         </router-link>
                       </li>
                       @endcan
-
                     </ul>
                 </li>
                 @endcan
-
-
                 <li class="nav-item">{{-- AYUDAS --}}
                     <router-link class="nav-link" to='/ayuda'>
                       <i class="nav-icon fas fa-info-circle"></i>

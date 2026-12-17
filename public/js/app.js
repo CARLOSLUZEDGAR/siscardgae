@@ -5469,6 +5469,10 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 //
 //
 //
+//
+//
+//
+//
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
@@ -129039,100 +129043,112 @@ var render = function() {
                                   }
                                 },
                                 [
-                                  _vm.$auth.can("view-renew-per")
-                                    ? _c(
-                                        "div",
-                                        {
-                                          staticStyle: {
-                                            display: "flex",
-                                            "justify-content": "center",
-                                            gap: "5px"
-                                          }
-                                        },
-                                        [
-                                          _c(
-                                            "button",
-                                            {
-                                              staticClass:
-                                                "btn btn-success btn-sm",
-                                              attrs: { type: "button" },
-                                              on: {
-                                                click: function($event) {
-                                                  return _vm.Renovar(
-                                                    personal.id
-                                                  )
+                                  _c(
+                                    "div",
+                                    {
+                                      staticStyle: {
+                                        display: "flex",
+                                        "justify-content": "center",
+                                        gap: "5px"
+                                      }
+                                    },
+                                    [
+                                      _vm.$auth.can("view-renew-per")
+                                        ? [
+                                            _c(
+                                              "button",
+                                              {
+                                                staticClass:
+                                                  "btn btn-success btn-sm",
+                                                attrs: { type: "button" },
+                                                on: {
+                                                  click: function($event) {
+                                                    return _vm.Renovar(
+                                                      personal.id
+                                                    )
+                                                  }
                                                 }
-                                              }
-                                            },
-                                            [
-                                              _c("i", {
-                                                staticClass: "fa fa-retweet",
-                                                attrs: { "aria-hidden": "true" }
-                                              })
-                                            ]
-                                          ),
-                                          _vm._v(" "),
-                                          personal.lic_digital == true
-                                            ? [
-                                                _c(
-                                                  "button",
-                                                  {
-                                                    staticClass:
-                                                      "btn btn-success btn-sm",
-                                                    attrs: { type: "button" },
-                                                    on: {
-                                                      click: function($event) {
-                                                        return _vm.Desactivar_digital(
-                                                          personal.id_persona_licencia
-                                                        )
-                                                      }
-                                                    }
-                                                  },
-                                                  [
-                                                    _c("i", {
-                                                      staticClass:
-                                                        "fa fa-check",
-                                                      attrs: {
-                                                        "aria-hidden": "true"
-                                                      }
-                                                    })
-                                                  ]
-                                                )
+                                              },
+                                              [
+                                                _c("i", {
+                                                  staticClass: "fa fa-retweet",
+                                                  attrs: {
+                                                    "aria-hidden": "true"
+                                                  }
+                                                })
                                               ]
-                                            : _vm._e(),
-                                          _vm._v(" "),
-                                          personal.lic_digital == false
-                                            ? [
-                                                _c(
-                                                  "button",
-                                                  {
-                                                    staticClass:
-                                                      "btn btn-danger btn-sm",
-                                                    attrs: { type: "button" },
-                                                    on: {
-                                                      click: function($event) {
-                                                        return _vm.Activar_digital(
-                                                          personal.id_persona_licencia
-                                                        )
-                                                      }
-                                                    }
-                                                  },
-                                                  [
-                                                    _c("i", {
+                                            )
+                                          ]
+                                        : _vm._e(),
+                                      _vm._v(" "),
+                                      _vm.$auth.can("opc-lic-digital")
+                                        ? [
+                                            personal.lic_digital == true
+                                              ? [
+                                                  _c(
+                                                    "button",
+                                                    {
                                                       staticClass:
-                                                        "fas fa-times",
-                                                      attrs: {
-                                                        "aria-hidden": "true"
+                                                        "btn btn-success btn-sm",
+                                                      attrs: { type: "button" },
+                                                      on: {
+                                                        click: function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.Desactivar_digital(
+                                                            personal.id_persona_licencia
+                                                          )
+                                                        }
                                                       }
-                                                    })
-                                                  ]
-                                                )
-                                              ]
-                                            : _vm._e()
-                                        ],
-                                        2
-                                      )
-                                    : _vm._e()
+                                                    },
+                                                    [
+                                                      _c("i", {
+                                                        staticClass:
+                                                          "fa fa-check",
+                                                        attrs: {
+                                                          "aria-hidden": "true"
+                                                        }
+                                                      })
+                                                    ]
+                                                  )
+                                                ]
+                                              : _vm._e(),
+                                            _vm._v(" "),
+                                            personal.lic_digital == false
+                                              ? [
+                                                  _c(
+                                                    "button",
+                                                    {
+                                                      staticClass:
+                                                        "btn btn-danger btn-sm",
+                                                      attrs: { type: "button" },
+                                                      on: {
+                                                        click: function(
+                                                          $event
+                                                        ) {
+                                                          return _vm.Activar_digital(
+                                                            personal.id_persona_licencia
+                                                          )
+                                                        }
+                                                      }
+                                                    },
+                                                    [
+                                                      _c("i", {
+                                                        staticClass:
+                                                          "fas fa-times",
+                                                        attrs: {
+                                                          "aria-hidden": "true"
+                                                        }
+                                                      })
+                                                    ]
+                                                  )
+                                                ]
+                                              : _vm._e()
+                                          ]
+                                        : _vm._e()
+                                    ],
+                                    2
+                                  )
                                 ]
                               )
                             ])
